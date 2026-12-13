@@ -18,7 +18,7 @@ Intervue is a document-aware interview practice app. Upload a résumé and job d
 Browser UI
   │ uploads résumé + job description
   ▼
-FastAPI API ──► Chroma retrieval ──► LangGraph interview workflow ──► OpenAI model
+FastAPI API ──► Chroma retrieval ──► LangGraph interview workflow ──► Groq model
   │                    │                    │
   └── questions, per-answer feedback, and final /10 report ◄──────┘
 ```
@@ -34,13 +34,13 @@ retrieve profile context → evaluate answer → ask next question OR final repo
 
 ### 1. Configure the model
 
-Copy `.env.example` to `.env` and set your own key:
+Copy `.env.example` to `.env` and set your own Groq key:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Set `OPENAI_API_KEY` in `.env`. This key stays server-side; it is never exposed to the browser.
+Set `GROQ_API_KEY` in `.env`. This key stays server-side; it is never exposed to the browser. The first start also downloads the local MiniLM embedding model used for RAG; it needs no API key.
 
 ### 2. Start the API
 

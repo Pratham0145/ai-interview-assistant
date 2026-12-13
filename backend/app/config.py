@@ -4,9 +4,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    openai_api_key: str = ""
-    openai_model: str = "gpt-4.1-mini"
-    openai_embedding_model: str = "text-embedding-3-small"
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-20b"
+    local_embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     chroma_path: Path = Path("data/chroma")
     cors_origins: str = "http://localhost:8080,http://127.0.0.1:8080"
     max_upload_bytes: int = 8 * 1024 * 1024
