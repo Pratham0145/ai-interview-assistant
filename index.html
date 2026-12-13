@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A document-aware AI interview practice assistant.">
+    <title>Intervue — AI Interview Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <nav class="topbar" aria-label="Primary navigation">
+            <a class="brand" href="#setup" aria-label="Intervue home"><span class="brand-mark">i</span>intervue</a>
+            <span class="tag">Personalized interview practice</span>
+        </nav>
+
+        <section id="setup" class="setup-screen">
+            <div class="intro">
+                <p class="eyebrow">Your profile. Your role. Your interview.</p>
+                <h1>Practice the interview<br><em>that matters.</em></h1>
+                <p class="lede">Upload your résumé and job description. Your AI interviewer retrieves the relevant experience, asks tailored questions, and gives you an honest final score.</p>
+                <div class="features" aria-label="Product features">
+                    <span>✦ Resume-aware questions</span><span>✦ Adaptive follow-ups</span><span>✦ Score out of 10</span>
+                </div>
+            </div>
+
+            <form id="setupForm" class="setup-card">
+                <div class="card-heading"><span>01</span><div><h2>Set the scene</h2><p>We only use these documents to personalize this interview.</p></div></div>
+                <label class="upload-zone" for="resumeFile" id="resumeDropZone">
+                    <input id="resumeFile" name="resume" type="file" accept=".pdf,.docx,.txt,.md" required>
+                    <span class="upload-icon">↑</span>
+                    <strong id="resumeLabel">Drop your résumé here</strong>
+                    <small>PDF, DOCX, TXT or MD · up to 8 MB</small>
+                </label>
+                <label for="jobDescription">Job description <span>required</span></label>
+                <textarea id="jobDescription" name="job_description" rows="5" placeholder="Paste the role, responsibilities, and requirements…"></textarea>
+                <div class="or"><span>or</span></div>
+                <label class="compact-upload" for="jdFile"><input id="jdFile" name="job_description_file" type="file" accept=".pdf,.docx,.txt,.md"><span>＋ Upload a job-description file</span><small id="jdLabel"></small></label>
+                <div class="form-row">
+                    <label for="questionCount">Practice questions <select id="questionCount" name="question_count"><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="7">7 questions</option><option value="10">10 questions</option></select></label>
+                    <button id="beginButton" class="primary" type="submit">Start practice <span>→</span></button>
+                </div>
+                <p id="setupError" class="error" role="alert"></p>
+            </form>
+        </section>
+
+        <section id="interview" class="interview-screen hidden" aria-live="polite">
+            <aside class="coach-panel">
+                <div class="coach-label"><span class="status-dot"></span> Interviewer online</div>
+                <div id="avatar" class="avatar-wrap">
+                    <div class="avatar-halo"></div>
+                    <img class="avatar-image" src="assets/interviewer-avatar.png" alt="AI interviewer Ava">
+                    <div id="soundBars" class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <h2>Meet Ava</h2>
+                <p>Your focused, friendly interview coach. She will tailor every question to your experience and the role.</p>
+                <button id="voiceToggle" class="quiet-button" type="button" aria-pressed="true">🔊 Voice on</button>
+                <button id="endButton" class="link-button" type="button">End interview</button>
+            </aside>
+
+            <section class="conversation-panel">
+                <header class="interview-header"><div><p class="eyebrow">Live practice</p><h2 id="roleTitle">Tailored interview</h2></div><div class="progress"><strong id="questionProgress">Question 1</strong><span id="progressTotal">of 5</span></div></header>
+                <div id="messages" class="messages" aria-label="Interview conversation"></div>
+                <div id="feedbackCard" class="feedback hidden"></div>
+                <form id="answerForm" class="answer-box">
+                    <textarea id="answerInput" rows="3" maxlength="12000" placeholder="Take a moment, then share your answer…" required></textarea>
+                    <div class="answer-actions"><button id="micButton" class="mic-button" type="button" title="Use voice input">◉</button><span>Press Ctrl/⌘ + Enter to send</span><button id="sendButton" class="primary" type="submit">Send answer <span>→</span></button></div>
+                </form>
+                <p id="interviewError" class="error" role="alert"></p>
+            </section>
+        </section>
+
+        <section id="report" class="report-screen hidden">
+            <p class="eyebrow">Interview complete</p>
+            <h1>Here is your <em>practice report.</em></h1>
+            <div class="report-grid"><article class="score-card"><span>Overall score</span><strong id="scoreValue">–</strong><small>/ 10</small></article><article class="report-card"><h2>Coach's summary</h2><p id="reportSummary"></p></article><article class="report-card"><h2>What worked</h2><ul id="strengths"></ul></article><article class="report-card"><h2>Sharpen next</h2><ul id="opportunities"></ul></article></div>
+            <article class="next-steps"><h2>For your next interview</h2><ul id="nextSteps"></ul></article>
+            <button id="restartButton" class="primary" type="button">Practice another role <span>→</span></button>
+        </section>
+    </main>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

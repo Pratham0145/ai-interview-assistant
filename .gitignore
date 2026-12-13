@@ -1,0 +1,21 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+data/
+
+# Docker and editors
+*.log
+.vscode/
+.idea/
+
+# Local experiments (the avatar prototype contains a credential and must not be committed).
+prototypes/*.html
