@@ -46,8 +46,8 @@ async def create_interview(
     job_description_file: UploadFile | None = File(None),
     question_count: int = Form(5),
 ) -> dict:
-    if not settings.groq_api_key:
-        raise HTTPException(503, "The server is missing GROQ_API_KEY. Configure it in .env and restart.")
+    if not settings.openai_api_key:
+        raise HTTPException(503, "The server is missing OPENAI_API_KEY. Configure it in .env and restart.")
     if not 3 <= question_count <= settings.max_questions:
         raise HTTPException(422, f"question_count must be between 3 and {settings.max_questions}.")
 

@@ -6,8 +6,8 @@ from uuid import uuid4
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_openai import ChatOpenAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
@@ -60,8 +60,8 @@ class InterviewRegistry:
         self._sessions: dict[str, InterviewSession] = {}
 
     def create(self, resume_text: str, job_description: str, max_questions: int) -> InterviewSession:
-        if not settings.groq_api_key:
-            raise ValueError("GROQ_API_KEY is not configured.")
+        if not settings.openai_api_key:
+            raise ValueError("OPENAI_API_KEY is not configured.")
 
         session_id = str(uuid4())
         splitter = RecursiveCharacterTextSplitter(chunk_size=900, chunk_overlap=150)
@@ -102,8 +102,13 @@ class InterviewRegistry:
 registry = InterviewRegistry()
 
 
-def _model() -> ChatGroq:
-    return ChatGroq(api_key=settings.groq_api_key, model=settings.groq_model, temperature=0.35)
+def _model() -> ChatOpenAI:
+    return ChatOpenAI(
+        api_key=settings.openai_api_key,
+        base_url=settings.openai_base_url,
+        model=settings.openai_model,
+        temperature=0.35,
+    )
 
 
 def _text(response: Any) -> str:

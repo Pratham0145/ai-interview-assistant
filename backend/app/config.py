@@ -4,8 +4,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    groq_api_key: str = ""
-    groq_model: str = "openai/gpt-oss-20b"
+    openai_api_key: str = ""
+    openai_base_url: str = "https://api.groq.com/openai/v1"
+    openai_model: str = "openai/gpt-oss-20b"
     local_embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     chroma_path: Path = Path("data/chroma")
     cors_origins: str = "http://localhost:8080,http://127.0.0.1:8080"
