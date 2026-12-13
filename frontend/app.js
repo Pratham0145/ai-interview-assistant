@@ -1,6 +1,7 @@
 const config = window.INTERVIEW_CONFIG || {};
 const apiBaseUrl = (config.apiBaseUrl || 'http://localhost:8000').replace(/\/$/, '');
 const state = { sessionId: null, autoSpeak: true, recognition: null, listening: false };
+const FEMALE_VOICE_HINTS = ['ava', 'aria', 'zira', 'jenny', 'samantha', 'victoria', 'karen', 'moira', 'serena', 'sonia', 'libby', 'natasha', 'hazel', 'heera', 'veena', 'swara', 'female'];
 
 const elements = {
     setup: document.querySelector('#setup'), interview: document.querySelector('#interview'), report: document.querySelector('#report'),
@@ -17,11 +18,21 @@ function addMessage(role, text) { const message = document.createElement('div');
 function setProgress(number, total) { elements.questionProgress.textContent = `Question ${number}`; elements.progressTotal.textContent = `of ${total}`; }
 function setAvatarSpeaking(value) { elements.avatar.classList.toggle('speaking', value); }
 
+function interviewerVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const isPreferred = voice => FEMALE_VOICE_HINTS.some(hint => voice.name.toLowerCase().includes(hint));
+    return voices.find(voice => isPreferred(voice) && voice.lang.toLowerCase().startsWith('en'))
+        || voices.find(isPreferred)
+        || voices.find(voice => voice.lang.toLowerCase().startsWith('en'))
+        || voices[0];
+}
+
 function speak(text) {
     if (!state.autoSpeak || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = .96; utterance.pitch = 1.03;
+    utterance.voice = interviewerVoice();
+    utterance.rate = .95; utterance.pitch = 1.1;
     utterance.onstart = () => setAvatarSpeaking(true);
     utterance.onend = utterance.onerror = () => setAvatarSpeaking(false);
     window.speechSynthesis.speak(utterance);
@@ -67,6 +78,8 @@ elements.voice.addEventListener('click', () => { state.autoSpeak = !state.autoSp
 elements.answer.addEventListener('keydown', event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) elements.answerForm.requestSubmit(); });
 elements.end.addEventListener('click', async () => { if (state.sessionId) await fetch(`${apiBaseUrl}/api/interviews/${state.sessionId}`, {method:'DELETE'}).catch(() => {}); window.location.reload(); });
 document.querySelector('#restartButton').addEventListener('click', () => window.location.reload());
+
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 
 if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition; state.recognition = new Recognition(); state.recognition.lang = 'en-US'; state.recognition.interimResults = false;
