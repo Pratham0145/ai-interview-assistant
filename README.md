@@ -2,7 +2,7 @@
 
 Intervue is a document-aware interview practice app. Upload a résumé and job description, then practice with a responsive AI interviewer that retrieves relevant profile context before asking every question. It evaluates every answer and ends with a practical score out of 10.
 
-![Intervue interviewer avatar](assets/interviewer-avatar.png)
+![Intervue interviewer avatar](frontend/assets/interviewer-avatar.png)
 
 ## What it does
 
@@ -40,7 +40,7 @@ Copy `.env.example` to `.env` and set the key and endpoint for your provider:
 Copy-Item .env.example .env
 ```
 
-Set `OPENAI_API_KEY` in `.env`. For Groq, keep `OPENAI_BASE_URL=https://api.groq.com/openai/v1` and put your Groq key in `OPENAI_API_KEY`. For OpenRouter, change only `OPENAI_BASE_URL` to `https://openrouter.ai/api/v1` and choose a supported model in `OPENAI_MODEL`. This key stays server-side; it is never exposed to the browser. The first start also downloads the local MiniLM embedding model used for RAG; it needs no API key.
+Set `OPENAI_API_KEY` in `.env`. For Groq, keep `OPENAI_BASE_URL=https://api.groq.com/openai/v1` and put your Groq key in `OPENAI_API_KEY`. For OpenRouter, change only `OPENAI_BASE_URL` to `https://openrouter.ai/api/v1` and choose a supported model in `OPENAI_MODEL`. This key stays server-side; it is never exposed to the browser. The first start downloads Chroma's lightweight local embedding model for RAG; it needs no API key.
 
 ### 2. Start the API
 
@@ -52,9 +52,10 @@ The API starts at `http://localhost:8000`. Confirm it with `http://localhost:800
 
 ### 3. Serve the frontend
 
-In another terminal from the project root:
+In another terminal, serve only the frontend directory:
 
 ```powershell
+cd frontend
 python -m http.server 8080
 ```
 

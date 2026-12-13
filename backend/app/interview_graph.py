@@ -4,9 +4,10 @@ from dataclasses import dataclass, field
 from typing import Any, Literal, TypedDict
 from uuid import uuid4
 
+from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_core.embeddings import Embeddings
 from langchain_openai import ChatOpenAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langgraph.graph import END, START, StateGraph
@@ -39,6 +40,21 @@ class InterviewState(TypedDict, total=False):
     evaluations: list[dict[str, Any]]
     retrieved_context: str
     final_report: dict[str, Any] | None
+
+
+class LocalEmbeddings(Embeddings):
+    """Lightweight, local Chroma embedding adapter; no cloud embedding key required."""
+
+    def __init__(self) -> None:
+        self._embed = DefaultEmbeddingFunction()
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        vectors = self._embed(texts)
+        return vectors.tolist() if hasattr(vectors, "tolist") else vectors
+
+    def embed_query(self, text: str) -> list[float]:
+        vector = self._embed([text])[0]
+        return vector.tolist() if hasattr(vector, "tolist") else vector
 
 
 @dataclass
@@ -75,11 +91,7 @@ class InterviewRegistry:
         if not documents:
             raise ValueError("The resume and job description did not contain readable text.")
 
-        embeddings = HuggingFaceEmbeddings(
-            model_name=settings.local_embedding_model,
-            model_kwargs={"device": "cpu"},
-            encode_kwargs={"normalize_embeddings": True},
-        )
+        embeddings = LocalEmbeddings()
         vectorstore = Chroma.from_documents(
             documents=documents,
             embedding=embeddings,

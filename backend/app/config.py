@@ -7,7 +7,6 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_base_url: str = "https://api.groq.com/openai/v1"
     openai_model: str = "openai/gpt-oss-20b"
-    local_embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     chroma_path: Path = Path("data/chroma")
     cors_origins: str = "http://localhost:8080,http://127.0.0.1:8080"
     max_upload_bytes: int = 8 * 1024 * 1024
